@@ -1,0 +1,8 @@
+node_modules/
+.env
+debug_out.txt
+debug_out_v2.txt
+debug_output.txt
+test_api.js
+test_api_debug.js
+.DS_Store

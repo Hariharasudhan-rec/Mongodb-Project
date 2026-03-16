@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">StudentPortal <span class="admin-badge">ADMIN</span></div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="index.html">Register</a>
+            <a href="students.html">Students</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="admin.html" class="active">Dashboard</a>
+            <a href="#" id="logoutBtn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="admin-dashboard">
+        <!-- Dashboard Header -->
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <p class="subtitle" id="welcomeText">Welcome, Admin</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-card stat-placed">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-info">
+                    <h3 id="placedStudents">0</h3>
+                    <p>Placed</p>
+                </div>
+            </div>
+            <div class="stat-card stat-shortlisted">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-info">
+                    <h3 id="shortlistedStudents">0</h3>
+                    <p>Shortlisted</p>
+                </div>
+            </div>
+            <div class="stat-card stat-requests">
+                <div class="stat-icon"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="stat-info">
+                    <h3 id="pendingRequests">0</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Lock Control -->
+        <div class="admin-section lock-section">
+            <div class="section-header">
+                <h2><i class="fas fa-lock"></i> Registration Control</h2>
+            </div>
+            <div class="lock-control-card">
+                <div class="lock-status-row">
+                    <div class="lock-info">
+                        <span class="lock-label">Registration Status:</span>
+                        <span id="lockStatusBadge" class="lock-badge unlocked">
+                            <i class="fas fa-lock-open"></i> Open
+                        </span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="lockToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="lock-message-group">
+                    <label>Lock Message (shown to students when locked)</label>
+                    <textarea id="lockMessageInput" rows="2"
+                        placeholder="Registration is currently closed..."></textarea>
+                    <button class="btn-save-lock" id="saveLockBtn">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="students-tab">
+                <i class="fas fa-user-graduate"></i> Students
+            </button>
+            <button class="tab-btn" data-tab="requests-tab">
+                <i class="fas fa-envelope"></i> Unlock Requests
+                <span id="requestBadgeCount" class="tab-badge" style="display:none;">0</span>
+            </button>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="students-tab" class="tab-content active">
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-graduate"></i> Student Management</h2>
+                </div>
+
+                <!-- Filters -->
+                <div class="admin-filters">
+                    <div class="filter-row">
+                        <div class="input-group">
+                            <label>Search</label>
+                            <input type="text" id="adminSearch" placeholder="Name, Email, or Roll No">
+                        </div>
+                        <div class="input-group">
+                            <label>Department</label>
+                            <input type="text" id="adminFilterDept" placeholder="e.g. Computer Science">
+                        </div>
+                        <div class="input-group">
+                            <label>Min CGPA</label>
+                            <input type="number" id="adminFilterCgpa" step="0.1" placeholder="e.g. 8.0">
+                        </div>
+                        <div class="input-group">
+                            <label>Skill</label>
+                            <input type="text" id="adminFilterSkill" placeholder="e.g. Python">
+                        </div>
+                        <div class="input-group">
+                            <label>Status</label>
+                            <select id="adminFilterStatus">
+                                <option value="">All</option>
+                                <option value="Registered">Registered</option>
+                                <option value="Applied">Applied</option>
+                                <option value="Shortlisted">Shortlisted</option>
+                                <option value="Placed">Placed</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn-primary" id="adminApplyFilters">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                        <button class="btn-secondary" id="adminClearFilters">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Table -->
+                <div class="table-responsive">
+                    <table id="adminStudentTable">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Dept</th>
+                                <th>Year</th>
+                                <th>CGPA</th>
+                                <th>Skills</th>
+                                <th>Status</th>
+                                <th>Resume</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminStudentBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span id="studentCount">0 students found</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unlock Requests Tab -->
+        <div id="requests-tab" class="tab-content">
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope-open-text"></i> Unlock Requests</h2>
+                    <div class="request-filter-btns">
+                        <button class="req-filter-btn active" data-status="">All</button>
+                        <button class="req-filter-btn" data-status="pending">Pending</button>
+                        <button class="req-filter-btn" data-status="approved">Approved</button>
+                        <button class="req-filter-btn" data-status="rejected">Rejected</button>
+                    </div>
+                </div>
+                <div id="requestsList" class="requests-list">
+                    <!-- Requests loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Student Modal -->
+    <div id="adminEditModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="adminModalClose">&times;</span>
+            <h2><i class="fas fa-edit"></i> Edit Student</h2>
+            <form id="adminEditForm">
+                <input type="hidden" id="adminEditId">
+                <div class="modal-grid">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="adminEditName" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="adminEditEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" id="adminEditAge" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Department</label>
+                        <input type="text" id="adminEditDepartment" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Year</label>
+                        <input type="number" id="adminEditYear" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Roll Number</label>
+                        <input type="text" id="adminEditRollNo" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact</label>
+                        <input type="text" id="adminEditContact" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CGPA</label>
+                        <input type="number" id="adminEditCgpa" step="0.01" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Address</label>
+                        <textarea id="adminEditAddress" required rows="2"></textarea>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Skills</label>
+                        <input type="text" id="adminEditSkills" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Placement Status</label>
+                        <select id="adminEditStatus">
+                            <option value="Registered">Registered</option>
+                            <option value="Applied">Applied</option>
+                            <option value="Shortlisted">Shortlisted</option>
+                            <option value="Placed">Placed</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 15px;">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminToast" class="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

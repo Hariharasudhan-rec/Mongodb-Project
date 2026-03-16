@@ -1,0 +1,16 @@
+{
+    "name": "student-registration-root",
+    "version": "1.0.0",
+    "description": "Root package.json to run backend commands easily",
+    "scripts": {
+        "start": "cd backend && npm start",
+        "dev": "cd backend && npm run dev",
+        "install-all": "cd backend && npm install"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "node-fetch": "^2.7.0"
+    }
+}

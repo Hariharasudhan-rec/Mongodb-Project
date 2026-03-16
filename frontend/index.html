@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student - Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">StudentPortal</div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="index.html" class="active">Register</a>
+            <a href="students.html">Students</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="admin-login.html">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Student Registration</h1>
+
+        <!-- Registration Form -->
+        <div class="form-section">
+            <h2>Add New Student</h2>
+            <form id="studentForm" enctype="multipart/form-data">
+                <div class="input-group full-width">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="age" placeholder="20" required>
+                </div>
+                <div class="input-group">
+                    <label>Department</label>
+                    <input type="text" id="department" placeholder="Computer Science" required>
+                </div>
+                <div class="input-group">
+                    <label>Year</label>
+                    <input type="number" id="year" placeholder="1-4" required>
+                </div>
+                <div class="input-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="rollNo" placeholder="CS2024001" required>
+                </div>
+                <div class="input-group full-width">
+                    <label>Contact Number</label>
+                    <input type="text" id="contact" placeholder="+1 234 567 8900" required>
+                </div>
+                <div class="input-group full-width">
+                    <label>Address</label>
+                    <textarea id="address" placeholder="123 College St, City, Country" required rows="2"></textarea>
+                </div>
+                <div class="input-group">
+                    <label>CGPA</label>
+                    <input type="number" id="cgpa" step="0.01" placeholder="9.5" required>
+                </div>
+                <div class="input-group">
+                    <label>Skills (Comma separated)</label>
+                    <input type="text" id="skills" placeholder="Java, Python, React" required>
+                </div>
+                <div class="input-group full-width">
+                    <label>Upload Resume (PDF/DOC)</label>
+                    <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+                </div>
+        </div>
+        <button type="submit" class="btn-primary">Register Student</button>
+        </form>
+    </div>
+    </div>
+
+    <div id="message" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

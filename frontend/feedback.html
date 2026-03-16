@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">StudentPortal</div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="index.html">Register</a>
+            <a href="students.html">Students</a>
+            <a href="feedback.html" class="active">Feedback</a>
+            <a href="admin-login.html">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container feedback-container">
+        <h1>We Value Your Feedback</h1>
+        <p class="subtitle">Let us know how we can improve our services.</p>
+
+        <form id="feedbackForm">
+            <input type="text" id="feedbackName" placeholder="Your Name" required>
+            <input type="email" id="feedbackEmail" placeholder="Your Email" required>
+            <textarea id="feedbackMessage" rows="5" placeholder="Your Message or Suggestion" required></textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="feedbackMessageDisplay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
